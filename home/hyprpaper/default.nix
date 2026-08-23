@@ -1,15 +1,17 @@
 {
+  home.file.".wallpaper".source = ../../assets/wallpaper.png;
+  
   services.hyprpaper = {
     enable = true;
     settings = {
       preload = [
-        (toString ../../assets/wallpaper.png)
+        "~/.wallpaper"
       ];
 
       wallpaper = [
         {
           monitor = "";
-          path = (toString ../../assets/wallpaper.png);
+          path = "~/.wallpaper";
         }
       ];
 
