@@ -15,6 +15,8 @@
       window_rule = import ./windowRules.nix;
 
       layer_rule = import ./layerRules.nix;
+
+      workspace_rule = import ./workspaceRules.nix;
     }
     // import ./animations.nix;
   };
