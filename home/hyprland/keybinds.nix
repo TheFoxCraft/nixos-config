@@ -89,7 +89,7 @@ in
     in
     [
       (bind "SUPER + ${toString key}" "hl.dsp.focus({ workspace = ${toString ws} })")
-      (bind "SUPER + SHIFT + ${toString key}" "hl.dsp.window.move({ workspace = ${toString ws} })")
+      (bind "SUPER + SHIFT + ${toString key}" "hl.dsp.window.move({ workspace = ${toString ws}, follow = false })")
     ]
   ) 10
 )
