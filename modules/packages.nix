@@ -16,12 +16,15 @@
       ++ [
         git
         vscodium
+        android-studio
+        cloudflared
 
         nodejs
 
         mockoon
         insomnia
         pgadmin4-desktopmode
+        mongodb-compass
 
         nixfmt
         nil
@@ -43,6 +46,7 @@
       # gaming
       ++ [
         modrinth-app
+        prismlauncher
       ]
 
       # tools/misc
@@ -58,6 +62,8 @@
         fastfetch
         scrcpy
         appimage-run
+        filezilla
+        inkscape
 
         grim
         slurp
@@ -76,6 +82,16 @@
       # misc
       ++ [
         catppuccin-sddm
+      ]
+
+      # terminal fun
+      ++ [
+        cava
+        cowsay
+        figlet
+        fortune
+        pipes
+        unimatrix
       ]
 
       # hyprland
