@@ -125,7 +125,7 @@
 
     settings = {
       General = {
-        scale = 1.25;
+        scale = 2.25;
       };
 
       LockScreen = {
