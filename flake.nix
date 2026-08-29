@@ -3,8 +3,8 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-    trcc-linux = {
-      url = "github:Lexonight1/thermalright-trcc-linux";
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     zen-browser = {
@@ -26,6 +26,7 @@
       self,
       nixpkgs,
       home-manager,
+      nixos-hardware,
       ...
     }@inputs:
     {
@@ -37,6 +38,7 @@
         modules = [
           ./configuration.nix
           home-manager.nixosModules.home-manager
+          nixos-hardware.nixosModules.microsoft-surface-pro-intel
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;

@@ -8,6 +8,9 @@
     withUWSM = true;
   };
 
+  hardware.bluetooth.enable = true;
+  hardware.bluetooth.powerOnBoot = true;
+
   services.printing.enable = true;
 
   # Audio
@@ -19,6 +22,9 @@
     alsa.support32Bit = true;
     pulse.enable = true;
   };
+
+  # touch
+  services.libinput.enable = true;
 
   services.openssh.enable = true;
 }

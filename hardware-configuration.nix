@@ -4,6 +4,7 @@
 {
   config,
   lib,
+  pkgs,
   modulesPath,
   ...
 }:
@@ -14,24 +15,24 @@
   ];
 
   boot.initrd.availableKernelModules = [
-    "nvme"
-    "ahci"
     "xhci_pci"
-    "usb_storage"
+    "thunderbolt"
+    "nvme"
     "usbhid"
+    "usb_storage"
     "sd_mod"
   ];
   boot.initrd.kernelModules = [ ];
-  boot.kernelModules = [ "kvm-amd" ];
+  boot.kernelModules = [ "kvm-intel" ];
   boot.extraModulePackages = [ ];
 
   fileSystems."/" = {
-    device = "/dev/disk/by-uuid/3a27777a-8e1a-486b-9d46-b8d5191c9aaa";
+    device = "/dev/disk/by-uuid/ddf6cadc-aaed-488a-9605-6842d71818b4";
     fsType = "ext4";
   };
 
   fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/5110-DB5F";
+    device = "/dev/disk/by-uuid/97F5-E7B1";
     fsType = "vfat";
     options = [
       "fmask=0077"
@@ -39,21 +40,10 @@
     ];
   };
 
-  fileSystems."/mnt/windows" = {
-    device = "/dev/disk/by-uuid/88DE516DDE515492";
-    fsType = "ntfs3";
-    options = [
-      "rw"
-      "uid=1000"
-      "gid=100"
-      "nofail"
-    ];
-  };
-
   swapDevices = [
-    { device = "/dev/disk/by-uuid/be2c3a0c-b6f8-4a60-95f3-45f56dd6132a"; }
+    { device = "/dev/disk/by-uuid/8645af7a-a696-4d0a-92fa-4987fa67c86f"; }
   ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
-  hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+  hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 }

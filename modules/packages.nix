@@ -1,7 +1,6 @@
 { inputs, pkgs, ... }:
 {
   imports = [
-    inputs.trcc-linux.nixosModules.default
     inputs.silentSDDM.nixosModules.default
   ];
 
@@ -145,8 +144,6 @@
   };
 
   programs.steam.enable = true;
-
-  programs.trcc-linux.enable = true;
 
   programs.zsh = {
     enable = true;
