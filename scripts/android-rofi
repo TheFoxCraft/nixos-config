@@ -2,10 +2,9 @@
 
 set -u
 
-# this is hardcoded because the device IP will stay the same. 
-# My PC is stationary at home and my mobile has this IP statically assigned.
-# the tcp/ip deamon will also always listen on this specific port, as long as i don't reboot my mobile
-DEVICE="192.168.2.196:5555"
+
+DEFAULT_DEVICE="192.168.2.196:5555"
+DEVICE="$DEFAULT_DEVICE"
 
 CACHE="$HOME/.cache/android-rofi"
 ICON_DIR="$CACHE/icons"
@@ -14,7 +13,17 @@ NAME_DIR="$CACHE/names"
 mkdir -p "$ICON_DIR" "$NAME_DIR"
 
 REFRESH=false
-[[ "${1:-}" == "--refresh" ]] && REFRESH=true
+
+for arg in "$@"; do
+    case "$arg" in
+        --refresh)
+            REFRESH=true
+            ;;
+        *)
+            DEVICE="$arg"
+            ;;
+    esac
+done
 
 adb connect "$DEVICE" >/dev/null 2>&1
 
